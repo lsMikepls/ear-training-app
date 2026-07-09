@@ -9,11 +9,11 @@ const prisma = new PrismaClient({
 })
 
 beforeEach(async () => {
-  await prisma.chord.deleteMany()
-  await prisma.progression.deleteMany()
-  await prisma.user.deleteMany()
+    await prisma.chord.deleteMany()
+    await prisma.progression.deleteMany()
+    await prisma.user.deleteMany()
 })
 
 afterAll(async () => {
-  await prisma.$disconnect()
+    await prisma.$disconnect()
 })

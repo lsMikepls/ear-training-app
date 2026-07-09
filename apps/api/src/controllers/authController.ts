@@ -10,7 +10,6 @@ export const register = async (req: Request, res: Response): Promise<void> => {
         const token = await authService.register(email, password)
         res.status(201).json({ token })
     } catch (error) {
-        console.log(error)
         res.status(400).json({ error: 'Registration failed' })
     }
     
