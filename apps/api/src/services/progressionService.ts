@@ -1,6 +1,6 @@
 import { PrismaClient, Progression } from '@prisma/client'
 
-type ChordInput = {
+export type ChordInput = {
   romanNumeral: string
   position: number
   inversion?: string
@@ -10,7 +10,8 @@ const prisma = new PrismaClient()
 
 export const getAll = async (userId: string): Promise<Progression[]> => {
     const progressions = await prisma.progression.findMany({
-        where : {userId : userId}
+        where : {userId : userId},
+        include: { chords: true }
     })
     return progressions
 }
@@ -43,7 +44,8 @@ export const getOne = async (progressionId: string) => {
 
 export const update = async (progressionId: string, name?: string, key?: string, chords?: ChordInput[]): Promise<Progression> => {
     const progression = await prisma.progression.findUnique({
-        where : { id : progressionId}
+        where : { id : progressionId},
+        include : { chords : true }
     })
     if (progression == null) {
         throw new Error(`Progression ${progressionId} not found`)
@@ -59,7 +61,8 @@ export const update = async (progressionId: string, name?: string, key?: string,
                     create : chords
                 }
              })
-        }
+        },
+        include : { chords : true }
     })
     return updatedProgression
     
@@ -67,7 +70,7 @@ export const update = async (progressionId: string, name?: string, key?: string,
 
 export const remove = async (progressionId: string): Promise<void> => {
     const progression = await prisma.progression.findUnique({
-        where : { id : progressionId}
+        where : { id : progressionId},
     })
     if (progression == null) {
         throw new Error(`Progression ${progressionId} not found`)
